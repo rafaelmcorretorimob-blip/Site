@@ -1,12 +1,13 @@
-/* Cores: troque --destaque quando a nova marca chegar */
+/* Cores da marca Cerrado Negócios Imobiliários (tiradas da logo oficial) */
 :root {
-    --destaque: #1475d1;
-    --destaque-escuro: #0d5aa6;
-    --fundo: #0b1017;
-    --fundo-2: #111821;
-    --texto: #f1f5f9;
-    --texto-2: #b9c2cc;
-    --borda: #28313d;
+    --destaque: #e5793a;        /* laranja da casa */
+    --destaque-escuro: #b34d17; /* terracota do caminho */
+    --verde: #30472f;           /* verde do "CERRADO" */
+    --fundo: #0e1a10;
+    --fundo-2: #15251a;
+    --texto: #f3f1ea;
+    --texto-2: #c3c9bd;
+    --borda: #2a3d2e;
     --zap: #25d366;
     --zap-hover: #1fbd5a;
     --estrela: #fbbc04;
@@ -24,12 +25,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--destaque); outl
 header {
     position: sticky; top: 0; z-index: 10; height: var(--header);
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 0 5%; background: rgba(11, 16, 23, .96); border-bottom: 1px solid var(--borda);
+    padding: 0 5%; background: rgba(14, 26, 16, .96); border-bottom: 1px solid var(--borda);
     backdrop-filter: blur(6px);
 }
-.marca { text-decoration: none; display: flex; flex-direction: column; line-height: 1.2; }
-.marca-nome { font-weight: 700; font-size: 1.1rem; }
-.marca-sub { font-size: .72rem; color: var(--texto-2); }
+.marca { text-decoration: none; display: flex; align-items: center; gap: 14px; line-height: 1.2; }
+.marca-logo { height: 40px; width: auto; }
+.marca-corretor { display: flex; flex-direction: column; padding-left: 14px; border-left: 1px solid var(--borda); }
+.marca-nome { font-weight: 600; font-size: .9rem; }
+.marca-sub { font-size: .7rem; color: var(--texto-2); }
 nav { display: flex; align-items: center; gap: 24px; font-size: .9rem; }
 nav a { text-decoration: none; color: var(--texto-2); transition: color .2s; }
 nav a:hover { color: var(--texto); }
@@ -75,7 +78,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.2; margin-bottom: 40p
 /* Como funciona */
 .passos { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: p; }
 .passos li { background: var(--fundo-2); border: 1px solid var(--borda); border-radius: 14px; padding: 22px 18px; }
-.num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--destaque); font-weight: 700; margin-bottom: 14px; }
+.num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--destaque); color: var(--fundo); font-weight: 700; margin-bottom: 14px; }
 .passos h3 { font-size: 1rem; margin-bottom: 6px; }
 .passos p { font-size: .88rem; color: var(--texto-2); }
 
@@ -99,6 +102,7 @@ blockquote { color: var(--texto-2); font-size: .92rem; }
 .sobre .tag, .sobre h2 { text-align: left; }
 .sobre h2 { margin-bottom: 18px; }
 .sobre p:not(.tag) { color: var(--texto-2); margin-bottom: 14px; }
+.footer-logo { height: 44px; width: auto; margin: 0 auto 14px; opacity: .9; }
 .foto { border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, .45); }
 
 /* Contato final */
@@ -120,7 +124,7 @@ footer p { margin-bottom: 4px; }
     background: var(--fundo-2); border: 1px solid var(--borda); border-radius: 12px; padding: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .85rem; }
 .cookies[hidden] { display: none; }
 .cookies p { flex: 1 1 100%; color: var(--texto-2); }
-.cookies button { background: var(--destaque); color: #fff; border: 0; border-radius: 8px; padding: 8px 16px; font: inherit; cursor: pointer; }
+.cookies button { background: var(--destaque); color: var(--fundo); font-weight: 600; border: 0; border-radius: 8px; padding: 8px 16px; font: inherit; cursor: pointer; }
 .cookies button.sec { background: transparent; border: 1px solid var(--borda); color: var(--texto-2); }
 
 /* Responsivo */
@@ -138,7 +142,8 @@ footer p { margin-bottom: 4px; }
 @media (max-width: 560px) {
     .passos, .avaliacoes-grid { grid-template-columns: 1fr; }
     .card.destaque { grid-column: auto; }
-    .marca-sub { font-size: .66rem; }
+    .marca-corretor { display: none; }
+    .marca-logo { height: 32px; }
     nav .nav-cta { padding: 7px 10px; font-size: .8rem; }
     .botao-zap { width: 100%; justify-content: center; }
     .hero-acoes { align-items: stretch; width: 100%; }
