@@ -90,14 +90,14 @@ summary{font-size:14px;color:var(--mut);cursor:pointer}
   <p class="sub">Leva menos de um minuto.</p>
   <label>Seu nome completo</label>
   <input id="cNome" autocomplete="name">
-  <div class="row">
+  <div class="row" id="cContato">
     <div><label>WhatsApp</label><input id="cTel" inputmode="tel" autocomplete="tel"></div>
     <div><label>CPF <span style="opacity:.6">(opcional)</span></label><input id="cCpf" inputmode="numeric" maxlength="14"></div>
   </div>
   <div class="box" id="termo"></div>
   <label>Sua assinatura</label>
   <div class="pad"><canvas id="sig1"></canvas><button data-clear="sig1">limpar</button><em>Assine com o dedo</em></div>
-  <label class="check"><input type="checkbox" id="ok"> Li e concordo. Meus dados servem só para registrar esta visita e falar comigo sobre ela.</label>
+  <label class="check"><input type="checkbox" id="ok"> <span id="okTxt">Li e concordo. Meus dados servem só para registrar esta visita e falar comigo sobre ela.</span></label>
   <p class="err" id="e2"></p>
   <button class="go" id="b2">Assinar</button>
   <p class="legal"><a href="/privacidade.html" target="_blank">Política de privacidade</a></p>
@@ -161,7 +161,13 @@ function go(n) {
   document.querySelectorAll('section').forEach((s, i) => s.classList.toggle('on', i === n - 1));
   document.querySelectorAll('.steps i').forEach((d, i) => d.classList.toggle('on', i < Math.min(n, 3)));
   scrollTo(0, 0);
-  if (n === 2) setTimeout(() => sizePad('sig1'), 30);
+  if (n === 2) {
+    const parc = S.caso === 'parceiro_no_meu';   /* cliente do parceiro: só nome e assinatura, sem telefone/CPF */
+    $('cContato').classList.toggle('hide', parc);
+    if (parc) { $('cTel').value = ''; $('cCpf').value = ''; }
+    $('okTxt').textContent = parc ? 'Li e concordo. Meu nome serve só para registrar esta visita, acompanhada pelo meu corretor.' : 'Li e concordo. Meus dados servem só para registrar esta visita e falar comigo sobre ela.';
+    setTimeout(() => sizePad('sig1'), 30);
+  }
 }
 
 /* casos */
@@ -223,7 +229,7 @@ async function enviar(etapa, dados) {
 $('b2').onclick = async () => {
   const e = $('e2');
   if ($('cNome').value.trim().split(/\s+/).length < 2) return e.textContent = 'Digite seu nome completo.';
-  if ($('cTel').value.replace(/\D/g, '').length < 10) return e.textContent = 'Digite seu WhatsApp com DDD.';
+  if (S.caso !== 'parceiro_no_meu' && $('cTel').value.replace(/\D/g, '').length < 10) return e.textContent = 'Digite seu WhatsApp com DDD.';
   const s1 = sigData('sig1'); if (!s1) return e.textContent = 'Faltou a sua assinatura.';
   if (!$('ok').checked) return e.textContent = 'Marque que leu e concorda.';
   e.textContent = ''; $('b2').disabled = true; $('b2').textContent = 'Registrando…';
@@ -283,15 +289,17 @@ $('b3later').onclick = () => {
 };
 $('nova').onclick = () => location.href = location.pathname;
 
-/* link direto para o cliente: ?imovel=...&caso=direto&etapa=2 (parceiro=Nome nos outros casos) abre já no termo */
+/* link direto: ?imovel=...&caso=...&etapa=2 — direto abre no termo; parceiro preenche os dados dele e passa ao cliente */
 if (q.get('etapa') === '2' && q.get('imovel') && S.caso) {
   if (q.get('parceiro')) $('pNome').value = q.get('parceiro');
-  if (S.caso === 'direto' || $('pNome').value.trim()) {
-    S.cliente = true;
+  S.cliente = true;
+  document.querySelectorAll('.case').forEach(b => b.classList.toggle('hide', b.dataset.caso !== S.caso));
+  const nb = $('notas').closest('details'); if (nb) nb.classList.add('hide');
+  $('nova').classList.add('hide');
+  $('b3later').onclick = () => { $('fimT').textContent = 'Visita registrada'; $('fimS').textContent = 'Obrigado! Se quiser, avalie o imóvel depois com o seu corretor.'; go(4); };
+  if (S.caso === 'parceiro_no_meu') { $('hoje').textContent = 'Corretor(a) parceiro(a): preencha seus dados e passe para o cliente.'; }
+  if (S.caso === 'direto' || ($('pNome').value.trim() && S.caso !== 'parceiro_no_meu')) {
     $('termo').innerHTML = termo();
-    const nb = $('notas').closest('details'); if (nb) nb.classList.add('hide');
-    $('nova').classList.add('hide');
-    $('b3later').onclick = () => { $('fimT').textContent = 'Visita registrada'; $('fimS').textContent = 'Obrigado! Se quiser, avalie o imóvel depois com o Rafael.'; go(4); };
     go(2);
   }
 }
