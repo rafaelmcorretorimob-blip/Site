@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafael Machado | Links</title>
+    <meta name="description" content="Rafael Machado, corretor de imóveis em Brasília. CRECI-DF 31465 · Cerrado Negócios Imobiliários.">
+    <meta property="og:title" content="Rafael Machado | Imóveis Brasília">
+    <meta property="og:description" content="Vai vender seu imóvel em Brasília? Fale comigo.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rafaelmachadocorretorimob.com.br/links/">
+    <meta property="og:image" content="https://rafaelmachadocorretorimob.com.br/img/og-image.jpg">
+    <link rel="canonical" href="https://rafaelmachadocorretorimob.com.br/links/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+    <meta name="theme-color" content="#0e1a10">
+    <style>
+        :root {
+            --destaque: #e5793a;
+            --fundo: #0e1a10;
+            --fundo-2: #15251a;
+            --texto: #f3f1ea;
+            --texto-2: #c3c9bd;
+            --borda: #2a3d2e;
+            --zap: #25d366;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: radial-gradient(120% 60% at 50% 0%, #1b3020 0%, var(--fundo) 60%);
+            color: var(--texto); font-family: 'Poppins', sans-serif; line-height: 1.5;
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+            padding: 40px 20px 32px;
+        }
+        a { color: inherit; }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--destaque); outline-offset: 3px; }
+        main { width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; }
+        .foto {
+            width: 108px; height: 108px; border-radius: 50%; object-fit: cover; object-position: center;
+            border: 3px solid var(--destaque); margin-bottom: 16px;
+        }
+        h1 { font-size: 1.35rem; font-weight: 600; }
+        .creci { font-size: .78rem; color: var(--texto-2); letter-spacing: .04em; margin-top: 2px; }
+        .frase { font-size: .92rem; color: var(--texto-2); margin: 14px 0 28px; text-align: center; }
+        .links { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+        .botao {
+            display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+            padding: 16px 20px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: .98rem;
+            background: var(--fundo-2); border: 1px solid var(--borda); transition: transform .15s, border-color .15s;
+        }
+        .botao:hover { transform: translateY(-1px); border-color: var(--destaque); }
+        .botao.principal { background: var(--destaque); border-color: var(--destaque); color: #1a0d05; }
+        .botao.zap { background: var(--zap); border-color: var(--zap); color: #0b1017; }
+        .botao img { width: 22px; height: 22px; }
+        footer { margin-top: auto; padding-top: 40px; text-align: center; font-size: .74rem; color: var(--texto-2); }
+        .logo { height: 34px; width: auto; margin: 0 auto 10px; display: block; }
+        footer a { text-underline-offset: 3px; }
+        .cookies {
+            position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 440px; margin: 0 auto;
+            background: var(--fundo-2); border: 1px solid var(--borda); border-radius: 12px; padding: 14px;
+            font-size: .8rem; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+        }
+        .cookies[hidden] { display: none; }
+        .cookies p { flex: 1 1 100%; }
+        .cookies button { font: inherit; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; background: var(--destaque); color: #1a0d05; font-weight: 600; }
+        .cookies button.sec { background: transparent; color: var(--texto-2); border: 1px solid var(--borda); }
+    </style>
+</head>
+
+<body>
+    <main>
+        <img class="foto" src="../img/rafael-links.webp" alt="Rafael Machado" width="108" height="108">
+        <h1>Rafael Machado</h1>
+        <p class="creci">Corretor de imóveis · CRECI-DF 31465</p>
+        <p class="frase">Disciplina constrói patrimônio.<br>Vendo imóveis usados em Brasília.</p>
+
+        <nav class="links" aria-label="Links">
+            <a class="botao principal" href="../" data-botao="Vender imóvel">Quero vender meu imóvel</a>
+            <a class="botao zap js-zap" href="#" target="_blank" rel="noopener" data-botao="WhatsApp"
+                data-msg="Olá, Rafael! Vim pelo seu Instagram.">
+                <img src="../img/zap.png" alt="" width="22" height="22">
+                <span>Falar no WhatsApp</span>
+            </a>
+            <a class="botao js-zap" href="#" target="_blank" rel="noopener" data-botao="Imóveis à venda"
+                data-msg="Olá, Rafael! Vim pelo seu Instagram e quero conhecer os imóveis que você tem à venda.">Imóveis à venda</a>
+            <a class="botao js-zap" href="#" target="_blank" rel="noopener" data-botao="Parcerias"
+                data-msg="Olá, Rafael! Vim pelo seu Instagram e quero conversar sobre uma parceria.">Parcerias</a>
+        </nav>
+    </main>
+
+    <footer>
+        <img class="logo" src="../img/logo-cerrado-branca.png" alt="Cerrado Negócios Imobiliários" width="157" height="34">
+        <p>Cerrado Negócios Imobiliários · CRECI-J 32411 · Brasília/DF</p>
+        <p><a href="../privacidade.html">Política de privacidade</a></p>
+    </footer>
+
+    <div class="cookies" id="cookies" hidden>
+        <p>Usamos cookies para medir o desempenho dos anúncios. <a href="../privacidade.html">Saiba mais</a>.</p>
+        <button type="button" id="cookies-ok">Aceitar</button>
+        <button type="button" id="cookies-nao" class="sec">Recusar</button>
+    </div>
+
+    <script>
+        // ===== CONFIGURAÇÃO =====
+        const WHATSAPP = '5561995472902';
+        const PIXEL_ID = '1761794561394177';
+        // ========================
+
+        document.querySelectorAll('.js-zap').forEach(a => {
+            a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(a.dataset.msg);
+        });
+        document.querySelectorAll('[data-botao]').forEach(a => a.addEventListener('click', () => {
+            if (!window.fbq) return;
+            fbq('trackCustom', 'CliqueLinkBio', { botao: a.dataset.botao });
+            if (a.classList.contains('js-zap')) fbq('track', 'Contact');
+        }));
+
+        function carregarPixel() {
+            !function (f, b, e, v, n, t, s) {
+                if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
+                if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+                t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+            }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', PIXEL_ID); fbq('track', 'PageView');
+        }
+        if (PIXEL_ID) {
+            let escolha = null;
+            try { escolha = localStorage.getItem('cookies'); } catch (e) { }
+            if (escolha === 'sim') carregarPixel();
+            else if (escolha !== 'nao') {
+                const c = document.getElementById('cookies'); c.hidden = false;
+                const salvar = v => { try { localStorage.setItem('cookies', v); } catch (e) { } c.hidden = true; };
+                document.getElementById('cookies-ok').onclick = () => { salvar('sim'); carregarPixel(); };
+                document.getElementById('cookies-nao').onclick = () => salvar('nao');
+            }
+        }
+    </script>
+</body>
+
+</html>
