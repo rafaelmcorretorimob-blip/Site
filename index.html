@@ -237,7 +237,7 @@
 
         document.querySelectorAll('.video-lite').forEach(b => b.addEventListener('click', () => {
             const f = document.createElement('iframe');
-            f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+            f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0&cc_load_policy=0&iv_load_policy=3';
             f.title = 'Vídeo: antes de escolher um corretor';
             f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
             f.allowFullscreen = true;
